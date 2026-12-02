@@ -1,0 +1,9 @@
+[server]
+maxUploadSize = 50          # MB, matches MAX_UPLOAD_MB
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#f55036"

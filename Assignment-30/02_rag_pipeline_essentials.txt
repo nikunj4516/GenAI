@@ -1,0 +1,22 @@
+RAG PIPELINE ESSENTIALS
+
+Definition
+Retrieval-Augmented Generation, or RAG, answers questions by first searching a collection of documents and then giving the most relevant passages to a language model together with the question. The model writes its answer from those passages instead of relying only on its memory. This makes answers more accurate, easier to verify and possible for private documents the model never saw during training.
+
+Loading documents
+The first step is to load files into a standard format. LangChain loaders turn each file into Document objects that contain the text and metadata such as the file name and page number. TextLoader reads text files, and PyPDFLoader reads PDF files page by page. Scanned PDFs that contain only images have no extractable text and need optical character recognition first.
+
+Splitting into chunks
+Long documents are split into chunks so that each piece is small enough to embed and focused enough to match a question. The RecursiveCharacterTextSplitter is the standard choice. It has two key settings. The chunk_size is the maximum number of characters in a chunk, and the chunk_overlap is the number of characters repeated between neighboring chunks so that a sentence at the boundary is not lost. A chunk size of around 500 to 1000 characters with an overlap of 10 to 20 percent is a common starting point. Very small chunks lose context, and very large chunks bring in unrelated text and make the prompt expensive.
+
+Embeddings
+An embedding model converts each chunk into a vector of numbers that captures its meaning. The popular model all-MiniLM-L6-v2 creates vectors with 384 dimensions and runs on a normal computer. Questions are embedded with the same model, and chunks whose vectors are closest to the question vector are considered the most relevant.
+
+Vector stores and retrievers
+The vectors are saved in a vector store such as FAISS or ChromaDB. FAISS is a fast similarity search library that can run fully in memory, which suits applications that build a new index every time a user uploads files. A retriever wraps the vector store and returns the top-k most similar chunks for a query. The value k is a trade-off: a larger k improves the chance of finding the answer but adds noise and increases the prompt size.
+
+Prompt and generation
+The retrieved chunks are inserted into a prompt template as context. The prompt tells the model to answer only from that context and to say that it does not know when the answer is missing. The prompt is then sent to the language model, and the answer is returned to the user, ideally together with the names of the source documents.
+
+Rebuilding the index
+When the documents change, the index must be rebuilt. For an interactive app where users upload their own files, the index is created on the fly after the upload and cached so that it is not rebuilt on every interaction.

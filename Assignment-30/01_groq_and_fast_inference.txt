@@ -1,0 +1,21 @@
+GROQ AND FAST LLM INFERENCE
+
+What is Groq?
+Groq is an AI inference company that serves large language models through a cloud API. Instead of training models, Groq focuses on running existing open-weight models as quickly as possible. Developers send a prompt to the Groq API and receive the generated answer, usually much faster than with typical GPU-based hosting.
+
+The LPU
+Groq runs models on its own chip, the Language Processing Unit, abbreviated LPU. A GPU was originally designed for graphics and general parallel computing, while the LPU was designed from the start for the sequential nature of language model inference, where each new token depends on the previous ones. The LPU is built around predictable, deterministic execution and very fast on-chip memory. This design reduces waiting time while the model generates text, which gives high tokens per second and a short time to first token.
+
+Why speed matters
+Latency decides whether a chatbot feels interactive. If an answer takes ten seconds to appear, users lose attention and conversations feel broken. With a fast backend, answers start appearing almost immediately, and the application can afford extra steps such as rewriting a follow-up question before searching the documents. Fast inference also makes voice assistants, coding helpers and real-time search practical, because these products need an answer within a second or two.
+
+Two numbers describe speed. Time to first token measures how long the user waits before any text appears. Tokens per second measures how quickly the rest of the answer is produced. Streaming the response token by token improves the perceived speed even more, because the user can start reading while the model is still writing.
+
+Using Groq from Python
+Groq provides an official Python SDK and an API that is compatible with the OpenAI chat format, so existing code is easy to move. In LangChain the integration package is called langchain-groq, and it provides the ChatGroq class. The API key is read from the environment variable GROQ_API_KEY, so it never has to be written into the source code. ChatGroq accepts parameters such as the model name, temperature, maximum tokens, timeout and the number of retries.
+
+Models and limits
+Groq hosts open-weight models from several providers. The list of available models changes over time, and older models are retired on a schedule, so applications should keep the model name in a configuration setting rather than hard-coding it. Free accounts have rate limits on requests and tokens. A production application should handle a rate limit error by retrying after a short delay and by showing a friendly message to the user.
+
+Trade-offs
+Groq offers speed, but the choice of models is limited to the ones it hosts. Teams that need a specific proprietary model must use another provider. For many document question answering tasks, a strong open-weight model with fast inference gives an excellent balance of quality and responsiveness.

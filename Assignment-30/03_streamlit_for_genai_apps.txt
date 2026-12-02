@@ -1,0 +1,22 @@
+STREAMLIT FOR GENAI APPLICATIONS
+
+What is Streamlit?
+Streamlit is an open-source Python framework for building interactive web applications with only Python code. There is no need to write HTML, CSS or JavaScript. A developer writes a normal Python script, adds calls such as st.title or st.button, and runs it with the command streamlit run followed by the file name. Because of this, Streamlit is very popular for rapid prototyping of data and generative AI applications.
+
+The rerun model
+The most important idea in Streamlit is that the whole script runs again from top to bottom every time the user interacts with a widget, for example by typing a message or clicking a button. Ordinary Python variables are reset on each rerun. For that reason, anything that must survive between interactions, such as the chat history, is stored in st.session_state, which is a dictionary that lasts for the duration of the browser session. A chatbot without session state would forget every previous message as soon as the next question is asked.
+
+Chat elements
+Streamlit includes widgets designed for chat interfaces. The function st.chat_input shows a message box fixed at the bottom of the page and returns the text when the user presses enter. The function st.chat_message creates a message bubble for a given role such as user or assistant, and anything written inside its with block appears in that bubble. The function st.write_stream displays text as it arrives from a generator, which creates the familiar typing effect for streaming language model answers.
+
+File uploads
+The widget st.file_uploader lets users upload files from the browser. It can limit the allowed file types, for example pdf and txt, and it can accept several files at once. The uploaded files are available as in-memory objects, and the application can read their bytes and pass them to document loaders. This is what allows a RAG chatbot to load documents dynamically instead of using a fixed folder.
+
+Caching
+Because the script reruns often, expensive work must not be repeated. The decorator st.cache_resource keeps a single shared object, such as a loaded embedding model, a vector index or a language model client, and reuses it across reruns and users. The decorator st.cache_data is meant for plain data such as dataframes. Without caching, the embedding model would be reloaded after every message and the app would feel slow.
+
+Feedback and errors
+Streamlit provides st.spinner for showing progress during long operations, st.error and st.warning for friendly error messages, and st.sidebar for placing settings and uploads beside the main chat. Good user experience in a chatbot means showing progress, handling errors without crashing and letting users clear the conversation.
+
+Why it suits prototypes
+A working interface can be built in an afternoon, which lets teams demonstrate an idea to stakeholders and gather feedback quickly. For large production systems, teams often add a separate backend API, but Streamlit remains an excellent tool for proof of concept work.

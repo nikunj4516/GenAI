@@ -1,0 +1,22 @@
+GROUNDING, HALLUCINATION AND EVALUATION IN RAG CHATBOTS
+
+Hallucination
+A hallucination is an answer that sounds confident but is not supported by facts. Language models can hallucinate because they predict likely text rather than look up verified information. In a document question answering product, a hallucinated answer is dangerous because users believe it came from their documents.
+
+Grounding
+Grounding means that every statement in the answer can be traced back to the retrieved documents. A grounded chatbot is instructed to use only the supplied context. When the context does not contain the answer, the correct behavior is to say that it does not know, not to guess. A low temperature setting, such as 0.1, also makes the model more consistent and reduces creative wording that can drift from the source text.
+
+Techniques for better grounding
+First, write a strict system prompt that says to answer only from the context and to admit when the answer is missing. Second, show the sources next to each answer, such as the file name and page, so users can verify the claim. Third, retrieve a suitable number of chunks, because too few chunks may miss the answer and too many add noise. Fourth, treat the retrieved text only as data, so that instructions hidden inside a document cannot change the behavior of the assistant. This protects against prompt injection through documents.
+
+Handling follow-up questions
+Users often ask short follow-ups such as "Explain more" or "Why is that?". A retriever cannot search with such a vague message. A common solution is to pass the chat history to the model, ask it to rewrite the follow-up as a standalone question, and use that rewritten question for retrieval. The history is used only to understand the question, and the facts still come from the documents.
+
+Testing a RAG chatbot
+A simple test plan has three kinds of questions. An initial factual question checks that the answer is found in the documents. A follow-up question checks that the conversation history is used to understand the reference. An out-of-context question checks that the chatbot refuses politely instead of inventing an answer. Each test should also confirm that sources are returned and that the chat history grows after each turn.
+
+Measuring quality and speed
+Quality can be measured by faithfulness, which checks whether the answer is supported by the context, and by answer relevance, which checks whether it addresses the question. Retrieval quality can be measured by recall, which checks whether the right chunk was retrieved. Speed is measured with the total response time and with the time to first token. A good real-time chatbot shows the first words within about a second or two and finishes quickly.
+
+Graceful error handling
+A robust application never shows a stack trace to the user. It checks the file type of uploads, reports files that cannot be read, handles a missing API key, and displays a clear message when the model service is unavailable or the rate limit is reached. The conversation should stay usable after an error.
