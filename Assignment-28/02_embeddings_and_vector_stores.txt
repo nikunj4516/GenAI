@@ -1,0 +1,19 @@
+EMBEDDINGS, CHUNKING AND VECTOR STORES
+
+What are embeddings?
+An embedding is a list of numbers, called a vector, that represents the meaning of a piece of text. Texts with similar meaning are placed close together in vector space, even if they use different words. For example, the sentences "How do I reset my password?" and "I forgot my login credentials" produce vectors that are near each other, while an unrelated sentence about cooking produces a distant vector.
+
+Measuring similarity
+The most common way to compare two embeddings is cosine similarity, which measures the angle between the vectors. A value close to 1 means the texts are very similar, a value near 0 means they are unrelated. Some systems use Euclidean distance (L2) or the dot product instead. When embeddings are normalized to length one, cosine similarity and dot product give the same ranking.
+
+Popular embedding models
+The model all-MiniLM-L6-v2 from the sentence-transformers library is a small, fast model that produces 384-dimensional vectors and runs locally on a CPU without any API key. It is a common default for learning projects. Hosted options include OpenAI embedding models, and local servers such as Ollama can also provide embeddings. The same model must be used for indexing documents and for embedding queries.
+
+Why chunking is needed
+Documents are usually much longer than an embedding model or an LLM context window can handle effectively. Chunking splits a document into smaller pieces. Two settings matter: chunk size, which is the maximum length of each piece, and chunk overlap, which is the number of characters shared between neighboring chunks. Overlap prevents an important sentence from being cut in half at a boundary, because the end of one chunk is repeated at the start of the next. In LangChain, the RecursiveCharacterTextSplitter is the recommended general-purpose splitter. It tries to split on paragraph breaks first, then on line breaks, then on spaces, and finally on single characters, so that related text stays together as long as possible.
+
+Vector stores
+A vector store is a database that stores embeddings and quickly finds the nearest vectors to a query. FAISS, which stands for Facebook AI Similarity Search, is an open-source library created by Meta for efficient similarity search. It runs in memory, can be saved to and loaded from disk, and supports both exact search, using flat indexes such as IndexFlatL2, and approximate search using index types such as IVF for very large collections. ChromaDB is an open-source embedding database that offers built-in persistence and metadata filtering, which makes it convenient for applications that need to filter results by fields such as file name or date.
+
+Retrievers and top-k
+A retriever is a simple interface that takes a query and returns relevant documents. A vector store can be turned into a retriever. The parameter k controls how many chunks are returned. A small k keeps the prompt short and focused, but may miss relevant information. A large k improves recall but adds noise and increases the cost and latency of the LLM call. Values between 3 and 5 are a common starting point.

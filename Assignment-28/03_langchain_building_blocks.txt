@@ -1,0 +1,25 @@
+LANGCHAIN BUILDING BLOCKS FOR RAG
+
+Overview
+LangChain is an open-source framework for building applications with large language models. It provides standard interfaces and ready-made components so that loading documents, searching them and calling a model can be combined into a single pipeline.
+
+Document loaders
+A document loader reads data from a source and returns a list of Document objects. Each Document has two fields: page_content, which holds the text, and metadata, which holds information such as the source file name or page number. TextLoader reads plain text files. PyPDFLoader reads PDF files and returns one Document per page. CSVLoader returns one Document per row of a CSV file.
+
+Text splitters
+Text splitters break Documents into smaller chunks while copying the metadata to every chunk. The RecursiveCharacterTextSplitter accepts the parameters chunk_size and chunk_overlap, and the option add_start_index records where each chunk begins in the original document.
+
+Embeddings, vector stores and retrievers
+LangChain wraps many embedding providers behind one interface, for example HuggingFaceEmbeddings for local sentence-transformers models. Vector stores such as FAISS and Chroma offer methods like from_documents to build an index and similarity_search to query it. Calling as_retriever on a vector store returns a retriever, and its search_kwargs setting, for example {"k": 4}, controls how many chunks are retrieved.
+
+Prompt templates
+A ChatPromptTemplate builds a list of chat messages from templates. It is commonly created from a system message that contains the instructions, optional history, and a human message that contains the user question. The system message is where grounding rules are written, for example telling the model to answer only from the provided context. MessagesPlaceholder is a special prompt component that reserves a slot for a list of messages. It is used to insert the conversation history into the prompt at the right position, between the system message and the latest human message. The placeholder is filled using a variable name such as chat_history.
+
+Output parsers
+An output parser converts the model's response into a convenient format. StrOutputParser extracts the plain text from a chat message so the chain returns a simple string.
+
+LangChain Expression Language (LCEL)
+LCEL lets components be connected with the pipe operator, written as the vertical bar symbol. For example, a prompt piped into a model piped into an output parser forms a chain. Every component follows the Runnable interface, which provides the methods invoke for a single input, batch for many inputs and stream for incremental output. RunnablePassthrough forwards its input unchanged and its assign method can add new keys, such as the retrieved context, to a dictionary as it moves through the chain.
+
+Message types
+Chat models exchange messages. A SystemMessage carries instructions, a HumanMessage carries the user's input and an AIMessage carries the model's reply. Storing the human and AI messages after each turn is the basis of conversation memory.

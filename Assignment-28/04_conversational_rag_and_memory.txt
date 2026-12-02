@@ -1,0 +1,22 @@
+CONVERSATIONAL RAG AND MESSAGE HISTORY
+
+Normal RAG versus conversational RAG
+Normal RAG treats every question as independent. The system retrieves chunks for the question, generates an answer and forgets everything. This works for one-shot questions but fails in a real conversation. Conversational RAG adds memory: it stores the previous questions and answers, so the assistant can understand follow-up questions that depend on earlier turns.
+
+The follow-up problem
+People rarely repeat full context. After asking about vector stores, a user may say "Explain more" or "What about the previous point?" or "Which one is faster?". These messages contain almost no searchable keywords. If the retriever receives only the raw follow-up, it finds irrelevant chunks and the model cannot answer. The language model also cannot resolve words such as "it" or "that" without seeing the earlier messages.
+
+Role of message history
+Message history solves this in two ways. First, the history is passed to the model through the prompt, so it can see what the pronouns and vague phrases refer to. Second, in a history-aware retriever the history and the latest question are used to rewrite the follow-up into a standalone question, for example turning "Explain more" into "Explain more about the steps of the RAG pipeline". This standalone question is then used for retrieval, which brings back the correct chunks. The history helps the model understand the conversation, but facts must still come from the retrieved documents, not from the history.
+
+Storing messages
+After every turn, the application stores one HumanMessage with the user's question and one AIMessage with the assistant's answer. On the next turn the stored messages are inserted into the prompt at the MessagesPlaceholder position. Each conversation is usually identified by a session ID so that different users do not see each other's history.
+
+Trimming chat history
+Without limits, history grows with every turn. Trimming keeps only the most recent messages and removes the oldest first. There are two common strategies. The first limits the number of messages, for example keeping the last six messages, which equals three question and answer turns. The second limits the total token length, for example keeping at most 800 tokens of history. After trimming, the history should start with a human message so it remains a valid conversation. LangChain provides the trim_messages helper for this purpose.
+
+Trade-offs of long memory
+Keeping a long history lets the assistant refer back to early parts of the conversation, but it has costs. Longer prompts increase latency and token cost for every request. They can exceed the context window of the model. Old, irrelevant turns can distract the model and dilute its focus on the current question. Aggressive trimming has the opposite risk: the assistant may forget something the user mentioned earlier, and a follow-up that refers to a trimmed message can no longer be resolved. A common middle path is to keep a short window of recent messages, or to summarize older messages into a short summary.
+
+Preventing hallucination
+A grounded assistant is instructed to answer only from the retrieved context and to say "I don't know" when the context does not contain the answer. This is safer than guessing, because users can trust that every answer comes from the documents. Showing the source file names next to each answer lets users verify the information themselves.

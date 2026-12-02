@@ -1,0 +1,31 @@
+RETRIEVAL-AUGMENTED GENERATION (RAG): FUNDAMENTALS
+
+What is RAG?
+Retrieval-Augmented Generation, usually shortened to RAG, is a technique that combines a large language model (LLM) with an external knowledge source. Instead of relying only on what the model memorized during training, a RAG system first retrieves relevant passages from a document collection and then asks the model to write an answer using those passages as context.
+
+Why is RAG used?
+Large language models have three well-known weaknesses. First, they can hallucinate, which means they produce fluent but incorrect statements. Second, their knowledge is frozen at the training cutoff date, so they do not know about recent events or updated policies. Third, they have never seen a company's private documents. RAG addresses all three problems: answers are grounded in retrieved text, the knowledge base can be updated at any time without retraining, and private documents can be searched securely. RAG also avoids the cost and effort of fine-tuning a model every time the documents change.
+
+The RAG pipeline
+A typical RAG system has two phases.
+
+Indexing phase (done once, or whenever documents change):
+1. Load: read the source documents such as PDFs, text files or web pages.
+2. Chunk: split each document into smaller pieces so that each piece covers a focused idea.
+3. Embed: convert every chunk into a numeric vector using an embedding model.
+4. Store: save the vectors in a vector store such as FAISS or ChromaDB.
+
+Query phase (done for every question):
+1. Embed the user question with the same embedding model.
+2. Retrieve the top-k chunks whose vectors are most similar to the question vector.
+3. Augment: place the retrieved chunks into the prompt as context.
+4. Generate: the LLM writes an answer based on the context.
+
+Benefits of RAG
+RAG reduces hallucinations, provides up-to-date answers, supports source citations so users can verify claims, keeps private data under the owner's control, and is cheaper than fine-tuning. Because the sources are known, a RAG assistant can also be told to refuse when the answer is missing from the documents.
+
+Limitations of RAG
+The quality of the answer depends heavily on the quality of retrieval. If the retriever returns the wrong chunks, the model either answers incorrectly or says it does not know. Chunks that are too large add noise, while chunks that are too small lose meaning. The model's context window also limits how many chunks can be included in the prompt. Finally, questions that need information spread across many documents, such as summarizing an entire book, are difficult for plain top-k retrieval.
+
+Evaluating RAG systems
+RAG is usually evaluated on two sides. Retrieval is measured with metrics such as recall at k, which checks whether the correct passage appears among the top-k results. Generation is measured with faithfulness, which checks whether the answer is supported by the retrieved context, and answer relevance, which checks whether the answer actually addresses the question.
