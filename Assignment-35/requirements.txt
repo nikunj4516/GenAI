@@ -1,0 +1,11 @@
+# --- LangChain ---
+langchain-core>=1.0.0
+langchain-classic>=1.0.0        # create_react_agent + AgentExecutor
+langchain-community>=0.4.0
+langchain-groq>=1.0.0
+# --- Math ---
+sympy>=1.12
+# --- UI ---
+streamlit>=1.35.0
+# --- Config ---
+python-dotenv>=1.0.0
