@@ -1,0 +1,10 @@
+langchain>=1.0
+langchain-core>=1.0
+langchain-community>=0.4
+langchain-classic>=1.0
+langchain-openai>=1.0
+langchain-ollama>=1.0
+langchain-groq>=1.0        # optional, only for LLM_PROVIDER=groq
+SQLAlchemy>=2.0
+pymysql>=1.1               # MySQL driver (Part 3)
+cryptography               # needed by pymysql for MySQL 8 password logins
