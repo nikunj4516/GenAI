@@ -1,0 +1,14 @@
+# --- LangChain ---
+langchain-core>=1.0.0
+langchain-classic>=1.0.0        # create_react_agent + AgentExecutor
+langchain-community>=0.4.0      # Wikipedia / DuckDuckGo tools, loaders, BM25
+langchain-text-splitters>=0.3.0
+langchain-groq>=1.0.0
+# --- Built-in tool backends ---
+wikipedia>=1.4.0
+ddgs>=9.0.0                     # DuckDuckGo search (no API key needed)
+# --- Document search tool ---
+rank_bm25>=0.2.2
+# --- Utilities ---
+tzdata>=2024.1                  # timezone database (needed on Windows)
+python-dotenv>=1.0.0

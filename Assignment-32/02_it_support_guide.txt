@@ -1,0 +1,19 @@
+IT SUPPORT GUIDE FOR EMPLOYEES
+
+Resetting your password
+To reset your company password, open the self-service portal at the IT help page and choose the option forgot password. A verification code is sent to your registered mobile number. Passwords must have at least 12 characters and include a number and a symbol. Passwords expire every 90 days, and the last 5 passwords cannot be reused. If you are locked out after 5 failed attempts, wait 15 minutes or contact the IT service desk.
+
+VPN access
+The company VPN is required for accessing internal tools from outside the office. Install the VPN client from the software portal, sign in with your company email and approve the multi-factor authentication prompt on your phone. If the VPN will not connect, check that your internet works, update the client to the latest version and restart your laptop. Connection problems that last more than 30 minutes should be reported to the service desk.
+
+Requesting hardware
+New laptops are ordered through the IT service desk portal with manager approval. Standard laptops are delivered within 5 working days. Monitors, keyboards and headsets can be requested in the same way. Lost or stolen devices must be reported to IT security immediately so that the device can be locked remotely.
+
+Software installation
+Only software from the approved software portal may be installed. If you need a program that is not listed, submit a software request with a business reason. Requests are reviewed within 3 working days.
+
+Email and meetings
+The mailbox size limit is 50 GB. Attachments larger than 25 MB should be shared as links. Video meetings are held in the company meeting tool, and recordings are kept for 60 days.
+
+Contacting the service desk
+The IT service desk is open Monday to Friday from 8:00 to 18:00. For urgent outages outside these hours, call the emergency number listed on the IT help page. Include your employee ID and a short description of the problem in every ticket.

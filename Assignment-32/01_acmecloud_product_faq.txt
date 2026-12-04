@@ -1,0 +1,19 @@
+ACMECLOUD PRODUCT FAQ
+
+What is AcmeCloud?
+AcmeCloud is the company's cloud storage and file collaboration platform for teams. Users can store files, share folders with colleagues, and edit documents together in real time. AcmeCloud is available as a web app, a desktop app for Windows and macOS, and a mobile app for Android and iOS.
+
+Plans and pricing
+AcmeCloud has three plans. The Starter plan is free and includes 5 GB of storage for one user. The Team plan costs 12 dollars per user per month and includes 1 TB of storage per user, version history for 30 days, and shared team folders. The Enterprise plan has custom pricing and adds single sign-on, unlimited version history, audit logs and a dedicated account manager. Annual billing gives a 15 percent discount on the Team plan.
+
+Storage limits and file sizes
+A single file can be up to 50 GB on the Team and Enterprise plans and up to 2 GB on the Starter plan. Deleted files stay in the trash for 30 days before they are removed permanently. Storage can be increased in blocks of 500 GB for 20 dollars per month.
+
+Sharing and security
+Files can be shared by link or by inviting people by email. Link sharing can be protected with a password and an expiry date. All data is encrypted in transit and at rest. Two-factor authentication is available on every plan and is required for administrators.
+
+Support
+Customer support is available by chat and email. Starter users get email support with a reply within 2 business days. Team users get chat support from 8:00 to 20:00 on weekdays. Enterprise users get 24/7 priority support with a one-hour response target for critical issues.
+
+Common problems
+If files are not syncing, check the internet connection, make sure there is free disk space and restart the desktop app. If a shared link shows an error, the link may have expired or the owner may have removed access.
