@@ -1,0 +1,7 @@
+langchain>=1.0
+langchain-core>=1.0
+langchain-classic>=1.0      # provides load_summarize_chain
+langchain-text-splitters>=1.0
+langchain-openai>=1.0
+langchain-ollama>=1.0
+langchain-groq>=1.0         # optional, only for LLM_PROVIDER=groq
