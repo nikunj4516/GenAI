@@ -1,0 +1,9 @@
+langchain>=1.0
+langchain-core>=1.0
+langchain-classic>=1.0
+langchain-huggingface>=1.0
+langchain-openai>=1.0
+transformers>=4.45,<5
+huggingface_hub>=0.30
+torch>=2.2
+pandas>=2.0
