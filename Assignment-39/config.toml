@@ -1,0 +1,6 @@
+# Streamlit settings. Do NOT set a server port here (Hugging Face Spaces needs the default 8501).
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#e50914"
